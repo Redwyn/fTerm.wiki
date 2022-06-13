@@ -84,3 +84,10 @@ Credentials is also a JSON object, it follows the F-List GetTicket.php request r
 ## CONSOLE_CALLBACK
 
 By default this should be `console`, however in the case of fTerm this is defined with an instance of SimpleUI. Internally fControl will make calls to `term.log` though I intend to make it possible to callback to the `log` method if it does not detect SimpleUI-specific methods being available.
+
+# Events
+
+fcontrol produces the following events:
+
+* unknowncmd: Reports when a server-side command is unknown.
+    * Reports: payload(JSON)
