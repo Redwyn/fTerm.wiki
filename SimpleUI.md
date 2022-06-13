@@ -14,3 +14,12 @@ Below is a list of functionality that I am considering, even if it may be not be
 * Rolling tabs; allowing users to manage more tabs than may be possible to squeeze on the screen at one time.
 * Dropdown menus/tabs.
 * Pane templates; essentially macros for defining a pane with JSON.
+
+# Events
+
+SimpleUI produces the following events:
+
+* QuerySent: Reports when the user submits a query with the enter key.
+    * Reports: { message(string) }
+* tabChanged: Reports when the active tab has been changed.
+    * Reports: paneID(string)
