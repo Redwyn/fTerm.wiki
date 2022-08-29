@@ -80,14 +80,26 @@ Credentials is also a JSON object, it follows the F-List GetTicket.php request r
     "password" : "password
 }
 ```
+## Methods
 
-## CONSOLE_CALLBACK
+Below is a list of methods within the fControl class. These can be called upon by loaded modules.
 
-By default this should be `console`, however in the case of fTerm this is defined with an instance of SimpleUI. Internally fControl will make calls to `term.log` though I intend to make it possible to callback to the `log` method if it does not detect SimpleUI-specific methods being available.
+| Method      | Parameters | Purpose |
+|-------------|------------|--------------------------------------------------|
+|connect      | None       | initiates a connection with the server. `getTicket` must be called before using.|
+|getTime      | None       | Returns an array with the current time.          |
+|getTicket    | None       | Grabs a ticket from the F-Chat servers.          |
+|printLine    | channel (Optional), Message | Prints a message to a specified channel, this is only visible to the user. While the channel parameter is first, it is still optional to specify. |
+|printDebug   | channel(Optional), Message | The same as printLine but adds a DEBUG prefix to the message.|
+|printError   | channel(Optional), Message | The same as printLine but adds an ERROR prefix to the message.|
+|printMessage | channel, User, Message | The same as printLine but adds the specified User as the prefix to the message. Channel is required and the User parameter is displayed as-is.|
+|printNotice  | channel(Optional), Message | The same as printLine but adds a NOTICE prefix to the message. Primarily used for highlighting moderator/staff broadcasts.|
+|printWarning | channel(Optional), Message | The same as printLine but adds a WARNING prefix to the message.|
+|sendCommand  | identifier, payload(Optional) | sends a command back to the server. the identifier should be a sring. If the payload is specified, it needs to be a JSON object.
 
 # Events
 
-fcontrol produces the following events:
+fControl produces the following events:
 
 * unknowncmd: Reports when a server-side command is unknown.
     * Reports: payload(JSON)
