@@ -86,15 +86,18 @@ Below is a list of methods within the fControl class. These can be called upon b
 
 | Safe for use by Modules | Method      | Parameters | Purpose |
 |---|-------------|-----------------------------------------|--------------------------------------------------|
+|Yes|addUser      | Username, Gender, Status, StatusMsg     | Adds a user to the list of online users.         |
 |No |connect      | None                                    | initiates a connection with the server. `getTicket` must be called before using.|
 |Yes|getTime      | None                                    | Returns an array with the current time.          |
 |No |getTicket    | None                                    | Grabs a ticket from the F-Chat servers.          |
+|Yes|getUser      | Username                                | Gets a user from the user table. Returns null if user doesn't exist. |
 |Yes|printLine    | channel (Optional), Message             | Prints a message to a specified channel, this is only visible to the user. While the channel parameter is first, it is still optional to specify. |
 |Yes|printDebug   | channel(Optional), Message              | The same as printLine but adds a DEBUG prefix to the message.|
 |Yes|printError   | channel(Optional), Message              | The same as printLine but adds an ERROR prefix to the message.|
 |Yes|printMessage | channel, User, Message                  | The same as printLine but adds the specified User as the prefix to the message. Channel is required and the User parameter is displayed as-is.|
 |Yes|printNotice  | channel(Optional), Message              | The same as printLine but adds a NOTICE prefix to the message. Primarily used for highlighting moderator/staff broadcasts.|
 |Yes|printWarning | channel(Optional), Message              | The same as printLine but adds a WARNING prefix to the message.|
+|Yes|removeUser   | Username                                | Removes a user from the usertable, if they exist. |
 |Yes|sendCommand  | identifier, payload(Optional)           | sends a command back to the server. the identifier should be a sring. If the payload is specified, it needs to be a JSON object. |
 
 # Events
